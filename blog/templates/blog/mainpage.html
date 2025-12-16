@@ -1,0 +1,173 @@
+{% load static %}
+<link rel="stylesheet" type="text/css" href="{% static 'blog/css/home.css' %}">
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechBlog - Modern Blog Tasarımı{% endblock %}</title>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="{% url 'blog:post_list' %}" class="logo">
+                <img src="{% static 'blog/images/twd_long.png' %}" alt="Think With Data Logo">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="{% url 'blog:mainpage' %}">Ana Sayfa</a></li>
+                <li><a href="{% url 'blog:post_list' %}">Blog</a></li>
+                <li><a href="{% url 'blog:news_list' %}">Haberler</a></li>
+                <!-- <li><a href="{% url 'blog:infographics' %}"">Veri Hikayeleştirme</a></li> -->
+                <!-- <li><a href="#categories">Hakkımızda</a></li> -->
+                <!-- <li><a href="#contact">İletişim</a></li>-->
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg-elements">--
+        <div class="hero-container">
+            <div class="hero-container2">
+                <div class="hero-content">
+                    <h1>Verilerinizi Güçlü Kararlara Dönüştürün</h1>
+                    <p>İster bireysel, ister kurumsal veri, otomasyon, sunumlaştırma, görselleştirme gibi bütün işleriniz için iletişime geçebilirsiniz.</p>
+                    <a href="#contact" class="cta-button">Ücretsiz Danışmanlık Alın</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container-service">
+            <div class="services-header">
+                <h2>Hizmetlerimiz</h2>
+                <p>Uzman ekibimizle sunduğumuz kapsamlı teknoloji ve veri danışmanlığı hizmetleri</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>Veri Analizi ve İş Zekası</h3>
+                    <p>İşletmeniz için özel AI modelleri geliştiriyor, mevcut süreçlerinizi otomatize ediyoruz.</p>
+                    <ul class="service-features">
+                        <li>Operasyonel Veri Analizi</li>
+                        <li>Tahmine Dayalı Analitik</li>
+                        <li>Dashboard ve Raporlama</li>
+                        <li>Veri Kalitesi Optimizasyonu</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Müşteri ve Pazar Analizi</h3>
+                    <p>Verilerinizi anlamlı bilgilere dönüştürüyor, karar alma süreçlerinizi destekliyoruz.</p>
+                    <ul class="service-features">
+                        <li>Müşteri Segmentasyonu</li>
+                        <li>Müşteri Yaşam Döngüsü Analizi</li>
+                        <li>Pazar Penetrasyon Stratejileri</li>
+                        <li>Müşteri Memnuniyeti Ölçümü</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Süreç Otomasyonu ve Dijitalleşme</h3>
+                    <p>Modern web teknolojileri kullanarak scalable ve performanslı uygulamalar geliştiriyoruz.</p>
+                    <ul class="service-features">
+                        <li>İş Akışı Otomasyonu</li>
+                        <li>Rapor Otomasyonu</li>
+                        <li>Veri Entegrasyon Çözümleri </li>
+                        <li>Süreç İyileştirme</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Stratejik Planlama ve Performans Yönetimi</h3>
+                    <p>İş süreçlerinizi otomatize ederek verimliliğinizi artırıyor, maliyetlerinizi düşürüyoruz.</p>
+                    <ul class="service-features">
+                        <li>KPI Tasarımı ve İzleme</li>
+                        <li>Finansal Performans Analizi</li>
+                        <li>Rekabet Analizi ve Benchmarking</li>
+                        <li>Risk Analizi ve Yönetimi</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📈</div>
+                    <h3>Bölgesel ve Coğrafi Analizler</h3>
+                    <p>Pazarlama kampanyalarınızın performansını ölçüyor, ROI'nizi maksimize ediyoruz.</p>
+                    <ul class="service-features">
+                        <li>Haritasal Görselleştirmeler</li>
+                        <li>Geosptaial Analizler</li>
+                        <li>Demografik Pazar Analizi</li>
+                        <li>Stratejik İçgörüler</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔒</div>
+                    <h3>İş Sunumu ve Görselleştirme</h3>
+                    <p>Veri güvenliğinizi sağlıyor, KVKK uyumluluk süreçlerinizi yönetiyoruz.</p>
+                    <ul class="service-features">
+                        <li>Yönetici Sunumu Hazırlama</li>
+                        <li>İnteraktif Dashboard Tasarımı</li>
+                        <li>Storyboarding ve Data Storytelling</li>
+                        <li>Infografik ve Rapor Tasarımı</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container-service">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Tamamlanan Proje</p>
+                </div>
+                <div class="stat-item">
+                    <h3>25+</h3>
+                    <p>Mutlu Müşteri</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5</h3>
+                    <p>Yıllık Deneyim</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Müşteri Memnuniyeti</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container-service">
+            <div class="contact-content">
+                <h2>Projelerinizi Hayata Geçirelim</h2>
+                <p>Uzman ekibimizle tanışın ve projeniz için en uygun çözümü birlikte keşfedelim. Ücretsiz danışmanlık hizmetimizden yararlanın.</p>
+                <div class="contact-buttons">
+                    <a href="mailto:info@thinkwithdata.com" class="contact-btn primary">
+                        📧 E-posta Gönder
+                    </a>
+                    <a href="tel:+905551234567" class="contact-btn secondary">
+                        📞 Hemen Ara
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
+
+
+

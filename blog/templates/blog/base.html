@@ -1,0 +1,132 @@
+{% load static %}
+<link rel="stylesheet" type="text/css" href="{% static 'blog/css/home.css' %}">
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechBlog - Modern Blog Tasarımı{% endblock %}</title>
+</head>
+<body>
+    <div class="container">
+            <!-- Header -->
+            <header>
+                <nav>
+                    <a href="{% url 'blog:post_list' %}" class="logo">
+                        <img src="{% static 'blog/images/twd_long.png' %}" alt="Think With Data Logo">
+                    </a>
+                    <ul class="nav-menu">
+                        <li><a href="{% url 'blog:mainpage' %}">Ana Sayfa</a></li>
+                        <li><a href="{% url 'blog:post_list' %}">Blog</a></li>
+                        <li><a href="{% url 'blog:news_list' %}">Haberler</a></li>
+                        <!-- <li><a href="{% url 'blog:infographics' %}"">Veri Hikayeleştirme</a></li> -->
+                        <!-- <li><a href="#categories">Hakkımızda</a></li> -->
+                        <!-- <li><a href="#contact">İletişim</a></li>-->
+                    </ul>
+                </nav>
+            </header>
+
+        {% block hero_content %}
+        
+        {% endblock %} 
+
+            
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Blog Posts -->
+  
+
+
+            {% block main_content %}
+            
+            {% endblock %}
+
+       
+            
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+
+                {% block side_content %}
+                
+                {% endblock %}
+            
+            </aside>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 TechBlog. Tüm hakları saklıdır. | Django ile ❤️ ile yapılmıştır.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Scroll animasyonu
+        window.addEventListener('scroll', () => {
+            const posts = document.querySelectorAll('.post-card');
+            posts.forEach(post => {
+                const rect = post.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    post.style.opacity = '1';
+                    post.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // İlk yüklemede animasyon için
+        document.addEventListener('DOMContentLoaded', () => {
+            const posts = document.querySelectorAll('.post-card');
+            posts.forEach((post, index) => {
+                post.style.opacity = '1';
+                post.style.transform = 'translateY(20px)';
+                post.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    post.style.opacity = '1';
+                    post.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+
+        const tabsContainer = document.getElementById('tabsContainer');
+        const scrollLeftBtn = document.getElementById('scrollLeft');
+        const scrollRightBtn = document.getElementById('scrollRight');
+
+        function scrollTabs(direction) {
+            const scrollAmount = 200; // Kaydırma miktarı (px)
+            
+            if (direction === 'left') {
+                tabsContainer.scrollLeft -= scrollAmount;
+            } else {
+                tabsContainer.scrollLeft += scrollAmount;
+            }
+        }
+
+        function updateArrowStates() {
+            const container = tabsContainer;
+            const scrollLeft = container.scrollLeft;
+            const scrollWidth = container.scrollWidth;
+            const clientWidth = container.clientWidth;
+
+            // Sol ok durumu
+            scrollLeftBtn.disabled = scrollLeft <= 0;
+            
+            // Sağ ok durumu
+            scrollRightBtn.disabled = scrollLeft >= (scrollWidth - clientWidth - 1);
+        }
+
+        // Scroll olayını dinle
+        tabsContainer.addEventListener('scroll', updateArrowStates);
+
+        // Sayfa yüklendiğinde ok durumlarını güncelle
+        window.addEventListener('load', updateArrowStates);
+        window.addEventListener('resize', updateArrowStates);
+
+        // İlk yüklemede kontrol et
+        updateArrowStates();
+    
+    </script>
+</body>
+</html>

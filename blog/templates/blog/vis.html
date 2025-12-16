@@ -1,0 +1,115 @@
+{% extends 'blog/base.html' %}
+
+{% block main_content %}
+    <section class="infographics">
+
+        <h2>Son Gönderiler</h2>
+        
+        {% for post in page_obj %}
+            <div class="infographic-card">
+                {% if post.featured_image %}
+                <a href="{{ post.get_absolute_url }}">
+                    <img class="infographic-img" src="{{ post.featured_image.url }}" 
+                         alt="{{ post.image_alt|default:post.title }}"
+                         loading="lazy">
+                </a>
+                {% endif %}
+                <div class="post-meta">
+                    {{ post.created_date|date:"d F Y" }}
+                </div>
+            </div>
+        {% empty %}
+            <p>Henüz gönderi bulunmuyor.</p>
+        {% endfor %}
+
+        <!-- Sayfalama -->
+        {% if page_obj.has_other_pages %}
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}">&laquo; Önceki</a>
+                {% endif %}
+                
+                <span>Sayfa {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+                
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">Sonraki &raquo;</a>
+                {% endif %}
+            </div>
+        {% endif %}
+
+    </section>
+{% endblock %}
+
+
+
+{% block side_content %}
+<!-- Search Widget -->
+<div class="widget">
+    <h3>🔍 Arama</h3>
+    <form method="get" action="{% url 'blog:post_list' %}">
+        <div class="search-box">
+            <input type="text" name="q" placeholder="Blog yazılarında ara..." value="{{ request.GET.q }}">
+            <button type="submit">Ara</button>
+        </div>
+    </form>
+</div>
+
+<!-- Categories Widget -->
+<div class="widget">
+    <h3>📂 Kategoriler</h3>
+        <ul class="category-grid">
+            {% for category in infog_categories %}
+                <li class="category-list">
+                    <a href="{% url 'blog:info_categories' category.slug %}">
+                        <img src="{{ category.category_image.url }}" alt="{{ category.name }}" class="category-image"/>
+                        <div class="label">{{ category.name }}</div>
+                    </a>
+                    <br>
+                   
+                </li>
+            {% endfor %}
+        </ul>
+</div>
+
+<!-- Recent Posts Widget -->
+<div class="widget">
+    <h3>📰 Son Yazılar</h3>
+    <ul class="recent-posts">
+        <li><a href="#">ChatGPT-4 İncelemesi</a></li>
+        <li><a href="#">CSS Grid vs Flexbox</a></li>
+        <li><a href="#">Node.js Performans İpuçları</a></li>
+        <li><a href="#">Python ile Veri Analizi</a></li>
+    </ul>
+</div>
+
+<!-- Newsletter Widget -->
+<div class="widget">
+    <h3>📧 Newsletter</h3>
+    <p>Haftalık teknoloji özetleri için abone ol!</p>
+    <div class="search-box">
+        <input type="email" placeholder="E-posta adresin...">
+        <button type="button">Abone Ol</button>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block left_content %}
+
+<aside class="sidebar">
+    <h3>Veri Görselleştirmeleri</h3>
+    <ul class="mini-infographic-item">
+        {% for infographic in recent_infographics %}
+            {% if post.featured_image %}
+                <li class="mini-infographic-item">
+                    <a href="{{ infographic.get_absolute_url }}">
+                        <img class="mini_infographic" src="{{ infographic.featured_image.url }}" alt="{{ infographic.title }}">
+                    </a>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</aside>
+
+{% endblock %}
